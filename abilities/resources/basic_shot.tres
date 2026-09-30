@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://bfl8ateesec21"]
+
+[ext_resource type="Script" uid="uid://besajcy4008i4" path="res://abilities/data/ability_data.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bprojectile01" path="res://weapons/projectile.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://byyf6pfotmjd" path="res://art/weapon/basicshot.webp" id="3_icon"]
+
+[resource]
+script = ExtResource("1")
+ability_name = "Basic Shot"
+description = "Fires a projectile at the nearest enemy."
+icon = ExtResource("3_icon")
+projectile_scene = ExtResource("2")
+damage = 1000.0
+cooldown = 0.5
+damage_per_level = 3.0

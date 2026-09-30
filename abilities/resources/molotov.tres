@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://p25jhh7r6ut7"]
+
+[ext_resource type="Script" uid="uid://besajcy4008i4" path="res://abilities/data/ability_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://ci8hcn08p02gp" path="res://weapons/attacks/strategies/molotov_strategy.tres" id="2_strategy"]
+[ext_resource type="Texture2D" uid="uid://qoh8p37h7p7k" path="res://art/weapon/molotov.webp" id="3_icon"]
+
+[resource]
+script = ExtResource("1")
+ability_name = "Molotov"
+description = "Drops fire bottles from the sky, creating burning pools on the ground."
+icon = ExtResource("3_icon")
+attack_strategy = ExtResource("2_strategy")
+damage = 300.0
+cooldown = 2.5
+spread_angle = 0.0
+projectile_speed = 0.0
+target_mode = 3
+detection_radius = 320.0
+damage_per_level = 1.5
+cooldown_reduction_per_level = 0.15
+extra_projectile_every_n_levels = 2

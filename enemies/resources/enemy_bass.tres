@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://c0h7kmfnqaw3e"]
+
+[ext_resource type="Script" uid="uid://dikiuv2kdr6p3" path="res://enemies/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://d0i3dbbbmb46" path="res://art/enemies/BassMono.webp" id="2_mono"]
+[ext_resource type="Texture2D" uid="uid://cbfloafd1j2vg" path="res://art/enemies/BassDuo.webp" id="3_duo"]
+[ext_resource type="Texture2D" uid="uid://bdhnswo5t7kh0" path="res://art/enemies/BassTail.webp" id="4_tail"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Bass"
+max_health = 90.0
+move_speed = 104.0
+acceleration = 800.0
+contact_damage = 15.0
+color = Color(0.7, 0.1, 0.9, 1)
+sprite_scale = Vector2(0.741, 0.741)
+texture_mono = ExtResource("2_mono")
+texture_duo = ExtResource("3_duo")
+texture_tail = ExtResource("4_tail")

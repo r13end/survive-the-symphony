@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="ProjectileAttack" format=3 uid="uid://cnriolhfpikmu"]
+
+[ext_resource type="Script" uid="uid://e6o4oh0wn6a6" path="res://weapons/attacks/projectile_attack.gd" id="1"]
+
+[resource]
+script = ExtResource("1")

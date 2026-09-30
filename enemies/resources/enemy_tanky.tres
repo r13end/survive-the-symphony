@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://q1hhb7patpjp"]
+
+[ext_resource type="Script" uid="uid://dikiuv2kdr6p3" path="res://enemies/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://d0i3dbbbmb46" path="res://art/enemies/BassMono.webp" id="2_mono"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Brute"
+max_health = 80.0
+move_speed = 112.0
+acceleration = 800.0
+contact_damage = 12.0
+color = Color(0.6, 0.2, 0.8, 1)
+sprite_scale = Vector2(0.6825, 0.6825)
+texture_mono = ExtResource("2_mono")

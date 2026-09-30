@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PassiveData" format=3 uid="uid://dwj7c4s1tjpcp"]
+
+[ext_resource type="Script" uid="uid://doxtsjsxbj2og" path="res://abilities/data/passive_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+passive_name = "Vitality"
+description = "+15% max health per level."
+stat_type = 2
+bonus_per_level = 0.15

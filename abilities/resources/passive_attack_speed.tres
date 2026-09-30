@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PassiveData" format=3 uid="uid://bxvopekkl0tj0"]
+
+[ext_resource type="Script" uid="uid://doxtsjsxbj2og" path="res://abilities/data/passive_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+passive_name = "Haste"
+description = "+10% attack speed per level."
+stat_type = 7

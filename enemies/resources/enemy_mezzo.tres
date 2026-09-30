@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://doo46eefb8y4k"]
+
+[ext_resource type="Script" uid="uid://dikiuv2kdr6p3" path="res://enemies/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c6ne3c31v2v5x" path="res://art/enemies/MezzoMono.webp" id="2_mono"]
+[ext_resource type="Texture2D" uid="uid://bgwsjtsjok3j2" path="res://art/enemies/MezzoDuo.webp" id="3_duo"]
+[ext_resource type="Texture2D" uid="uid://duyj458ih6kfp" path="res://art/enemies/MezzoTail.webp" id="4_tail"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Mezzo"
+max_health = 25.0
+move_speed = 288.0
+acceleration = 1760.0
+color = Color(0.3, 0.9, 1, 1)
+sprite_scale = Vector2(0.41, 0.41)
+texture_mono = ExtResource("2_mono")
+texture_duo = ExtResource("3_duo")
+texture_tail = ExtResource("4_tail")

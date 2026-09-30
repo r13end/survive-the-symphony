@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bplayer001"]
+
+[ext_resource type="Script" uid="uid://bifch1alqmp3r" path="res://player/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://duwtly1p5xclr" path="res://components/velocity_component.gd" id="2_velocity"]
+[ext_resource type="Script" uid="uid://bj2kjv46bf7sv" path="res://components/health_component.gd" id="3_health"]
+[ext_resource type="Script" uid="uid://tqhpoe1ahk7v" path="res://components/hurtbox_component.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://components/level_system.gd" id="5_level"]
+[ext_resource type="Script" path="res://abilities/ability_manager.gd" id="6_ability"]
+[ext_resource type="Script" path="res://abilities/passive_manager.gd" id="7_passive"]
+[ext_resource type="Script" uid="uid://cwruntu44rle2" path="res://state_machine/state_machine.gd" id="8_sm"]
+[ext_resource type="Script" uid="uid://b0pcbosrhwip1" path="res://player/states/idle_state.gd" id="9_idle"]
+[ext_resource type="Script" uid="uid://coubbqgt2ejc0" path="res://player/states/move_state.gd" id="10_move"]
+[ext_resource type="Script" uid="uid://blmwup10ekply" path="res://player/states/dead_state.gd" id="11_dead"]
+[ext_resource type="Texture2D" uid="uid://rc8be3ssw015" path="res://art/player/player.webp" id="12_icon"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
+radius = 16.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("1_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.741, 0.741)
+texture = ExtResource("12_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_player")
+
+[node name="VelocityComponent" type="Node" parent="."]
+script = ExtResource("2_velocity")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_health")
+
+[node name="LevelSystem" type="Node" parent="."]
+script = ExtResource("5_level")
+
+[node name="AbilityManager" type="Node2D" parent="."]
+script = ExtResource("6_ability")
+
+[node name="PassiveManager" type="Node" parent="."]
+script = ExtResource("7_passive")
+
+[node name="HurtboxComponent" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("4_hurtbox")
+health_component_path = NodePath("../HealthComponent")
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="HurtboxComponent"]
+shape = SubResource("CircleShape2D_hurtbox")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("8_sm")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("9_idle")
+
+[node name="Move" type="Node" parent="StateMachine"]
+script = ExtResource("10_move")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("11_dead")

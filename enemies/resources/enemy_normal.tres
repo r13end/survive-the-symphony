@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://db5ee6ix3ufjo"]
+
+[ext_resource type="Script" uid="uid://dikiuv2kdr6p3" path="res://enemies/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bwjk0qu58lmqc" path="res://art/enemies/AltoMono.webp" id="2_mono"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Shambler"
+texture_mono = ExtResource("2_mono")
+sprite_scale = Vector2(0.4875, 0.4875)
+spawn_weight = 3.0

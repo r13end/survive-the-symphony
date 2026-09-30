@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://c3qbc3h53yks8"]
+
+[ext_resource type="Script" uid="uid://dikiuv2kdr6p3" path="res://enemies/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bwjk0qu58lmqc" path="res://art/enemies/AltoMono.webp" id="2_mono"]
+[ext_resource type="Texture2D" uid="uid://sqedsf14uugw" path="res://art/enemies/AltoDuo.webp" id="3_duo"]
+[ext_resource type="Texture2D" uid="uid://cmpiitr2hg2n0" path="res://art/enemies/AltoTail.webp" id="4_tail"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Alto"
+max_health = 35.0
+move_speed = 224.0
+acceleration = 1440.0
+contact_damage = 7.0
+color = Color(0.2, 1, 0.4, 1)
+sprite_scale = Vector2(0.468, 0.468)
+texture_mono = ExtResource("2_mono")
+texture_duo = ExtResource("3_duo")
+texture_tail = ExtResource("4_tail")

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://benemy001"]
+
+[ext_resource type="Script" uid="uid://cd6rlvdx4nuxi" path="res://enemies/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://duwtly1p5xclr" path="res://components/velocity_component.gd" id="2_velocity"]
+[ext_resource type="Script" uid="uid://bj2kjv46bf7sv" path="res://components/health_component.gd" id="3_health"]
+[ext_resource type="Script" uid="uid://dmq7f4gf61nfq" path="res://components/hitbox_component.gd" id="4_hitbox"]
+[ext_resource type="Script" uid="uid://cwruntu44rle2" path="res://state_machine/state_machine.gd" id="5_sm"]
+[ext_resource type="Script" uid="uid://c6f5q7oxrv3nd" path="res://enemies/states/chase_state.gd" id="6_chase"]
+[ext_resource type="Script" uid="uid://bsadbi8ji5bc2" path="res://enemies/states/dead_state.gd" id="7_dead"]
+
+[ext_resource type="Texture2D" path="res://art/enemies/SopranoMono.webp" id="8_icon"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 20.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1815333135]
+collision_layer = 2
+script = ExtResource("1_enemy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1498430749]
+scale = Vector2(0.4875, 0.4875)
+self_modulate = Color(1, 0.3, 0.3, 1)
+texture = ExtResource("8_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1540384324]
+shape = SubResource("CircleShape2D_enemy")
+
+[node name="VelocityComponent" type="Node" parent="." unique_id=1844488186]
+script = ExtResource("2_velocity")
+max_speed = 200.0
+acceleration = 1300.0
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1240105479]
+script = ExtResource("3_health")
+max_health = 30.0
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=1812449017]
+collision_layer = 8
+collision_mask = 16
+script = ExtResource("4_hitbox")
+damage = 5.0
+
+[node name="HitboxShape" type="CollisionShape2D" parent="HitboxComponent" unique_id=233289228]
+shape = SubResource("CircleShape2D_hitbox")
+
+[node name="StateMachine" type="Node" parent="." unique_id=997005421]
+script = ExtResource("5_sm")
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=73099945]
+script = ExtResource("6_chase")
+
+[node name="Dead" type="Node" parent="StateMachine" unique_id=420846586]
+script = ExtResource("7_dead")
