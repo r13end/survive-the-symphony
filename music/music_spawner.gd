@@ -231,11 +231,13 @@ func _apply_song_enemy_buffs(enemy: Enemy) -> void:
 		enemy.hitbox.damage *= song_buff_manager.enemy_damage_multiplier
 
 
-## Şerit Y pozisyonunu hesapla — dünyada sabit (origin = 0,0)
+## Şerit Y pozisyonunu hesapla — oyuncuya göre göreli
 func _get_lane_y(lane: int) -> float:
 	# Lane 0 = üst, Lane 4 = alt
-	# Orta şerit (lane 2) = Y=0 (dünya merkezi)
+	# Orta şerit (lane 2) = oyuncunun Y pozisyonu
 	var offset: float = (lane - 2) * lane_spacing
+	if _player:
+		return _player.global_position.y + offset
 	return offset
 
 

@@ -40,23 +40,10 @@ static func detect_bpm(stream: AudioStream) -> float:
 ## Şarkı süresine dayalı BPM tahmini — basit ama etkili heuristik
 ## Kısa şarkılar genelde hızlı, uzun şarkılar genelde yavaştır
 static func _estimate_from_length(length: float) -> float:
-	# Temel BPM tahmini — şarkı süresine göre ağırlıklı rastgele
-	# Çoğu pop/rock şarkısı 100-140 BPM arasındadır
-	var base_bpm: float = 120.0
-
-	if length < 120.0:
-		# 2 dakikadan kısa — muhtemelen hızlı
-		base_bpm = randf_range(130.0, 160.0)
-	elif length < 210.0:
-		# 2-3.5 dakika — orta tempo
-		base_bpm = randf_range(110.0, 140.0)
-	elif length < 300.0:
-		# 3.5-5 dakika — normal
-		base_bpm = randf_range(90.0, 130.0)
-	else:
-		# 5+ dakika — muhtemelen yavaş
-		base_bpm = randf_range(70.0, 110.0)
-
+	# Deterministik tahmin: süre uzadıkça BPM lineer olarak azalır
+	# 60 sn -> ~160 BPM, 420 sn -> ~80 BPM
+	var t: float = clampf((length - 60.0) / 360.0, 0.0, 1.0)
+	var base_bpm: float = lerpf(160.0, 80.0, t)
 	# BPM'i en yakın 5'e yuvarla — daha temiz görünüm
 	base_bpm = roundf(base_bpm / 5.0) * 5.0
 	return clampf(base_bpm, MIN_BPM, MAX_BPM)

@@ -175,14 +175,31 @@ func get_beat_map(song_id: String) -> BeatMapData:
 	if _beat_map_cache.has(song_id):
 		return _beat_map_cache[song_id] as BeatMapData
 
-	var entry: Dictionary = get_entry(song_id)
-	if entry.is_empty():
+	var index: int = _find_entry_index(song_id)
+	if index < 0:
 		return null
+	var entry: Dictionary = _entries[index]
 
 	var file_path: String = SONGS_DIR + str(entry.get("file_name", ""))
 	var stream: AudioStream = _load_audio_stream(file_path)
 	if not stream:
 		return null
+
+	# Eski/eksik metadata'yı deterministik şekilde tamamla ve sakla
+	var bpm_value: float = float(entry.get("bpm", 0.0))
+	var genre_value: int = int(entry.get("genre", -1))
+	var changed: bool = false
+	if bpm_value <= 0.0:
+		bpm_value = BPMDetector.detect_bpm(stream)
+		entry["bpm"] = bpm_value
+		changed = true
+	if genre_value < 0:
+		genre_value = int(BPMDetector.detect_genre_from_bpm(bpm_value))
+		entry["genre"] = genre_value
+		changed = true
+	if changed:
+		_entries[index] = entry
+		save_library()
 
 	# Şarkıya özel perde ağırlıkları (yoksa düz 1.0 x5)
 	var pitch_weights: Array = _get_pitch_weights_from_entry(entry)
@@ -198,8 +215,8 @@ func get_beat_map(song_id: String) -> BeatMapData:
 	if beat_map:
 		# Kaydedilmiş BPM ve türü kullan (algılanan değil)
 		# JSON sayıları float olarak döner — güvenli dönüşüm
-		beat_map.bpm = float(entry.get("bpm", 120.0))
-		beat_map.genre = int(entry.get("genre", 0)) as BeatMapData.SongGenre
+		beat_map.bpm = bpm_value
+		beat_map.genre = genre_value as BeatMapData.SongGenre
 		_beat_map_cache[song_id] = beat_map
 
 	return beat_map

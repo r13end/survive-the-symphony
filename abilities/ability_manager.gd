@@ -20,6 +20,8 @@ var _enemies_in_range: Array[Node2D] = []
 var _detection_area: Area2D
 ## Oyuncunun son baktığı yön — FACING target mode için
 var _last_facing: Vector2 = Vector2.RIGHT
+## Şarkı buff yöneticisi — gerektiğinde sahneden bulunur
+var _song_buff_manager: SongBuffManager
 
 
 func _ready() -> void:
@@ -214,10 +216,35 @@ func _build_context(data: AbilityData, level: int, target: Node2D, persistent_da
 	# PassiveManager çarpanları
 	var damage_mult: float = _get_passive_multiplier(PassiveData.StatType.DAMAGE)
 	var speed_mult: float = _get_passive_multiplier(PassiveData.StatType.PROJECTILE_SPEED)
+	# Şarkı buff çarpanları
+	var song_damage_mult: float = 1.0
+	var song_projectile_speed_mult: float = 1.0
+	var sbm: SongBuffManager = _get_song_buff_manager()
+	if sbm:
+		song_damage_mult = sbm.get_player_damage_multiplier()
+		song_projectile_speed_mult = sbm.get_player_projectile_speed_multiplier()
 	ctx.total_damage *= damage_mult
-	ctx.projectile_speed = data.projectile_speed * speed_mult
+	ctx.total_damage *= song_damage_mult
+	ctx.projectile_speed = data.projectile_speed * speed_mult * song_projectile_speed_mult
 
 	return ctx
+
+
+## Game sahnesindeki SongBuffManager'ı bul ve cache'le
+func _get_song_buff_manager() -> SongBuffManager:
+	if _song_buff_manager and is_instance_valid(_song_buff_manager):
+		return _song_buff_manager
+
+	var scene: Node = get_tree().current_scene
+	if not scene:
+		return null
+
+	var node: Node = scene.get_node_or_null("SongBuffManager")
+	if node is SongBuffManager:
+		_song_buff_manager = node as SongBuffManager
+		return _song_buff_manager
+
+	return null
 
 
 ## Eski mermi sistemi — attack_strategy olmayan yetenekler için geriye uyumluluk
