@@ -64,6 +64,8 @@ func _ready() -> void:
 	music_spawner.song_started.connect(_on_song_started)
 	# Nota spawn olduğunda staff çizgisini flaşla
 	music_spawner.note_spawned.connect(_on_note_spawned)
+	# Canlı 5-bant FFT spektrumunu dizek çizgilerine bağla
+	music_spawner.spectrum_updated.connect(staff_visual.update_spectrum)
 
 	# SongBuffManager kurulumu — oyuncu ve pasif manager referansları
 	song_buff_manager.setup(player, player.passive_manager)

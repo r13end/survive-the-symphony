@@ -24,6 +24,8 @@ extends Node2D
 var _lane_flash_timers: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0]
 ## Her şerit için flash perde sınıfı rengi
 var _lane_flash_colors: Array[Color] = []
+## Canlı FFT spektrum enerjileri (0.0..1.0) — her şerit müzikle nefes alır
+var _band_levels: PackedFloat32Array = PackedFloat32Array([0.0, 0.0, 0.0, 0.0, 0.0])
 
 ## Perde sınıfı renkleri — düşman tiplerine uygun
 const PITCH_COLORS: Array[Color] = [
@@ -68,10 +70,17 @@ func _draw() -> void:
 		# Şerit Y offset'i — lane 2 = merkez (0 offset)
 		var y_offset: float = (i - 2) * lane_spacing
 
-		# Temel çizgi
+		# Temel çizgi — canlı FFT enerjisine göre yumuşak nabız ve renk geçişi
 		var start_pos: Vector2 = Vector2(-half_width, y_offset)
 		var end_pos: Vector2 = Vector2(half_width, y_offset)
-		draw_line(start_pos, end_pos, line_color, line_thickness, true)
+		var level: float = _band_levels[i] if i < _band_levels.size() else 0.0
+		var active_color: Color = line_color
+		var active_thickness: float = line_thickness
+		if level > 0.02 and i < PITCH_COLORS.size():
+			var tint: Color = PITCH_COLORS[i]
+			active_color = line_color.lerp(Color(tint.r, tint.g, tint.b, 0.45), clampf(level * 0.85, 0.0, 1.0))
+			active_thickness = line_thickness * (1.0 + level * 1.8)
+		draw_line(start_pos, end_pos, active_color, active_thickness, true)
 
 		# Flash efekti — nota spawn olduğunda parlak çizgi
 		if _lane_flash_timers[i] > 0.0:
@@ -121,3 +130,16 @@ func flash_lane(lane: int, pitch_class: int) -> void:
 
 	# İlk flash frame'ini hemen çiz
 	queue_redraw()
+
+
+## Canlı 5-bant FFT spektrum verisini güncelle — MusicSpawner.spectrum_updated sinyaline bağlanır
+func update_spectrum(band_levels: PackedFloat32Array, _overall_energy: float) -> void:
+	var changed: bool = false
+	var count: int = mini(band_levels.size(), 5)
+	for i: int in range(count):
+		var smoothed: float = lerpf(_band_levels[i], band_levels[i], 0.35)
+		if absf(smoothed - _band_levels[i]) > 0.005:
+			changed = true
+		_band_levels[i] = smoothed
+	if changed:
+		queue_redraw()

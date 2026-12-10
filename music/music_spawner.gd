@@ -7,6 +7,7 @@ extends Node
 signal song_started
 signal song_finished
 signal note_spawned(lane: int, pitch_class: int)
+signal spectrum_updated(band_levels: PackedFloat32Array, overall_energy: float)
 ## Boss fazı için gelecekte kullanılacak
 @warning_ignore("unused_signal")
 signal song_section_changed(section_name: String)
@@ -23,6 +24,11 @@ signal boss_phase_started
 ## Spawn noktasının oyuncudan yatay uzaklığı
 @export var spawn_distance_x: float = 1100.0
 
+@export_group("Realtime FFT Analysis")
+## true ise çalan sesi AudioEffectSpectrumAnalyzer ile canlı 5-bant analiz edip düşman üretir.
+## false ise önceden hazırlanmış beat_map.notes zamanlamasını kullanır.
+@export var realtime_audio_analysis: bool = true
+
 @export_group("Spawn Logic")
 ## İki nota bu kadar yakınsa her iki taraftan spawn olur (saniye)
 @export var both_sides_threshold: float = 0.15
@@ -35,6 +41,7 @@ signal boss_phase_started
 
 var enemy_pool: EnemyPool
 var _audio_player: AudioStreamPlayer
+var _spectrum_reactor: AudioSpectrumReactor
 var _player: Node2D
 ## Şarkı buff yöneticisi — game.gd tarafından atanır
 var song_buff_manager: SongBuffManager
@@ -52,9 +59,12 @@ var difficulty_multiplier: float = 1.0
 
 
 func _ready() -> void:
-	# AudioStreamPlayer oluştur
+	_spectrum_reactor = AudioSpectrumReactor.new()
+	var analysis_bus: String = _spectrum_reactor.ensure_analysis_bus()
+
+	# AudioStreamPlayer oluştur ve analiz bus'ına yönlendir
 	_audio_player = AudioStreamPlayer.new()
-	_audio_player.bus = "Master"
+	_audio_player.bus = analysis_bus
 	add_child(_audio_player)
 	_audio_player.finished.connect(_on_song_finished)
 
@@ -68,25 +78,36 @@ func _ensure_player() -> void:
 		push_warning("MusicSpawner: Player bulunamadı!")
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_ensure_player()
 	if not _is_playing or not _player or not enemy_pool:
 		return
+
+	# Gerçek zamanlı 5-bant FFT ses analizi modu
+	if realtime_audio_analysis and _spectrum_reactor and _audio_player.playing:
+		var density: int = GameState.density_mode
+		if beat_map:
+			density = int(beat_map.density_mode)
+		var onsets: Array[Dictionary] = _spectrum_reactor.update(delta, density)
+		spectrum_updated.emit(_spectrum_reactor.get_band_levels(), _spectrum_reactor.get_overall_energy())
+		for ev: Dictionary in onsets:
+			_spawn_band_enemy(
+				int(ev.get("lane", 2)),
+				int(ev.get("pitch_class", 2)),
+				bool(ev.get("spawn_both", false))
+			)
+		return
+
 	if not beat_map or beat_map.notes.is_empty():
 		return
 
-	# Şarkı zamanını hesapla
+	# Önceden hazırlanmış beat map modu (fallback / manuel haritalar)
 	var current_time: float = _get_song_time()
-
-	# Sıradaki notaları kontrol et ve spawn yap
 	while _note_index < beat_map.notes.size():
 		var note: NoteEvent = beat_map.notes[_note_index]
-
-		# Nota zamanı henüz gelmediyse dur
 		if note.time > current_time + look_ahead:
 			break
 
-		# Yön belirle — sonraki nota yakınsa her iki taraftan
 		var spawn_both: bool = _check_both_sides(_note_index)
 		_spawn_note_enemy(note, spawn_both)
 		_note_index += 1
@@ -110,6 +131,8 @@ func play_song(map: BeatMapData = null) -> void:
 	_last_direction = 1
 	_is_playing = true
 	_song_start_time = Time.get_ticks_msec() / 1000.0
+	if _spectrum_reactor:
+		_spectrum_reactor.reset()
 
 	# Müziği çal
 	_audio_player.stream = beat_map.audio_stream
@@ -121,6 +144,9 @@ func play_song(map: BeatMapData = null) -> void:
 func stop_song() -> void:
 	_is_playing = false
 	_audio_player.stop()
+	if _spectrum_reactor:
+		_spectrum_reactor.reset()
+		spectrum_updated.emit(_spectrum_reactor.get_band_levels(), 0.0)
 
 
 ## Şarkı zamanını döndür (saniye)
@@ -144,34 +170,33 @@ func _check_both_sides(current_index: int) -> bool:
 
 ## Nota için düşman spawn et
 func _spawn_note_enemy(note: NoteEvent, spawn_both: bool) -> void:
+	_spawn_band_enemy(note.lane, note.pitch_class, spawn_both)
+
+
+## Şerit ve perde sınıfı için düşman spawn et (hem canlı FFT hem beat map kullanır)
+func _spawn_band_enemy(lane: int, pitch_class: int, spawn_both: bool) -> void:
 	if not _player or not enemy_pool:
 		return
 
 	# Global aktif düşman sınırı — çok kalabalıklaşmayı engelle
-	# EnemySpawner.max_enemies müzik modunda devre dışı olduğu için,
-	# MusicSpawner kendi sınırını GameState.max_enemies üzerinden uygular.
 	if GameState.max_enemies > 0 and enemy_pool.get_active_count() >= GameState.max_enemies:
 		return
 
-	# Düşman tipini belirle
-	var data: EnemyData = _get_enemy_data_for_pitch(note.pitch_class)
+	var data: EnemyData = _get_enemy_data_for_pitch(pitch_class)
 	if not data:
-		push_warning("MusicSpawner: Pitch class %d için düşman tipi yok!" % note.pitch_class)
+		push_warning("MusicSpawner: Pitch class %d için düşman tipi yok!" % pitch_class)
 		return
 
-	# Şerit Y pozisyonunu hesapla (dünyada sabit)
-	var lane_y: float = _get_lane_y(note.lane)
+	var lane_y: float = _get_lane_y(lane)
 
 	if spawn_both:
-		# Her iki taraftan spawn
-		_spawn_at_position(data, lane_y, 1, note.lane)   # Sağdan
-		_spawn_at_position(data, lane_y, -1, note.lane)  # Soldan
+		_spawn_at_position(data, lane_y, 1, lane)   # Sağdan
+		_spawn_at_position(data, lane_y, -1, lane)  # Soldan
 	else:
-		# Tek taraftan — alternatif yön
 		_last_direction *= -1
-		_spawn_at_position(data, lane_y, _last_direction, note.lane)
+		_spawn_at_position(data, lane_y, _last_direction, lane)
 
-	note_spawned.emit(note.lane, note.pitch_class)
+	note_spawned.emit(lane, pitch_class)
 
 
 ## Belirli pozisyonda düşman spawn et
@@ -246,6 +271,9 @@ func _get_enemy_data_for_pitch(pitch_class: int) -> EnemyData:
 ## Şarkı bittiğinde
 func _on_song_finished() -> void:
 	_is_playing = false
+	if _spectrum_reactor:
+		_spectrum_reactor.reset()
+		spectrum_updated.emit(_spectrum_reactor.get_band_levels(), 0.0)
 	song_finished.emit()
 
 
