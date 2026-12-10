@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://ce5w74auqw4k7"]
+
+[ext_resource type="Script" uid="uid://besajcy4008i4" path="res://abilities/data/ability_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://cllh8ubcmtc6b" path="res://weapons/attacks/strategies/aura_strategy.tres" id="2_strategy"]
+[ext_resource type="Texture2D" uid="uid://v4pji2nc31n2" path="res://art/weapon/aura.webp" id="3_icon"]
+
+[resource]
+script = ExtResource("1")
+ability_name = "Aura"
+description = "Damages and knocks back nearby enemies in a circle around you."
+icon = ExtResource("3_icon")
+attack_strategy = ExtResource("2_strategy")
+damage = 500.0
+cooldown = 0.8
+spread_angle = 0.0
+projectile_speed = 0.0
+target_mode = 3
+detection_radius = 160.0
+extra_projectile_every_n_levels = 0

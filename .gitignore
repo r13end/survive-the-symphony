@@ -1,0 +1,42 @@
+# =========================
+# Godot engine
+# =========================
+# Godot 4 import/cache data (regenerated locally)
+.godot/
+
+# Android export/build intermediates
+/android/
+
+# Mono/.NET generated folders (only if using C#)
+.mono/
+mono_crash.*.json
+
+
+# =========================
+# Project build/export outputs
+# =========================
+# Keep export presets in repo, ignore generated distributables
+/export/**
+!/export/.gitkeep
+
+
+# =========================
+# Logs and debug traces
+# =========================
+*.log
+*.tmp
+*.temp
+
+
+# =========================
+# IDE / editor local files
+# =========================
+.idea/
+.vscode/*.code-workspace
+
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db

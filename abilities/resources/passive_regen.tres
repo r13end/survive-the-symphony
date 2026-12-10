@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PassiveData" format=3 uid="uid://btvxdbksov4n4"]
+
+[ext_resource type="Script" uid="uid://doxtsjsxbj2og" path="res://abilities/data/passive_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+passive_name = "Regeneration"
+description = "+1 HP/sec per level."
+stat_type = 6
+bonus_per_level = 1.0

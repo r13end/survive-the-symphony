@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PassiveData" format=3 uid="uid://m1e2g0rewni5"]
+
+[ext_resource type="Script" uid="uid://doxtsjsxbj2og" path="res://abilities/data/passive_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+passive_name = "Swift Feet"
+description = "+8% movement speed per level."
+stat_type = 1
+bonus_per_level = 0.08

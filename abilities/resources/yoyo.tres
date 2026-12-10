@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://b0fhcnxn8epl2"]
+
+[ext_resource type="Script" uid="uid://besajcy4008i4" path="res://abilities/data/ability_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dy8mfbu7aav3r" path="res://weapons/attacks/strategies/orbit_strategy.tres" id="2_strategy"]
+[ext_resource type="Texture2D" uid="uid://y1krxllbouwk" path="res://art/weapon/yoyo.webp" id="3_icon"]
+
+[resource]
+script = ExtResource("1")
+ability_name = "Yoyo"
+description = "Orbiting projectiles rotate around you, damaging anything they touch."
+icon = ExtResource("3_icon")
+attack_strategy = ExtResource("2_strategy")
+damage = 600.0
+projectile_count = 2
+spread_angle = 0.0
+projectile_speed = 0.0
+target_mode = 3
+detection_radius = 130.0
+extra_projectile_every_n_levels = 2

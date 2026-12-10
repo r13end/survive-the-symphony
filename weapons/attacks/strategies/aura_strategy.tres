@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="AuraAttack" format=3 uid="uid://cllh8ubcmtc6b"]
+
+[ext_resource type="Script" uid="uid://0gfxosmrswsv" path="res://weapons/attacks/aura_attack.gd" id="1"]
+
+[resource]
+script = ExtResource("1")

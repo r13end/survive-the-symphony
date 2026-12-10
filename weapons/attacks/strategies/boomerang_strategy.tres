@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="BoomerangAttack" format=3 uid="uid://csooo3qalkgal"]
+
+[ext_resource type="Script" uid="uid://bh8swkr61x4aa" path="res://weapons/attacks/boomerang_attack.gd" id="1"]
+
+[resource]
+script = ExtResource("1")

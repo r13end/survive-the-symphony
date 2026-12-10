@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://custug46f8my7"]
+
+[ext_resource type="Script" uid="uid://dikiuv2kdr6p3" path="res://enemies/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cu6e0d4k4xgit" path="res://art/enemies/SopranoMono.webp" id="2_mono"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Runner"
+max_health = 15.0
+move_speed = 350.0
+acceleration = 1920.0
+contact_damage = 3.0
+color = Color(0.3, 1, 0.3, 1)
+sprite_scale = Vector2(0.39, 0.39)
+texture_mono = ExtResource("2_mono")
+spawn_weight = 2.0

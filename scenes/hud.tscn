@@ -1,0 +1,181 @@
+[gd_scene load_steps=10 format=3 uid="uid://bhud001"]
+
+[ext_resource type="Script" path="res://scenes/hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="sb_hp_bg"]
+bg_color = Color(0.15, 0.05, 0.05, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="sb_hp_fill"]
+bg_color = Color(0.9, 0.15, 0.2, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="sb_xp_bg"]
+bg_color = Color(0.08, 0.05, 0.18, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 2.0
+content_margin_top = 1.0
+content_margin_right = 2.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="sb_xp_fill"]
+bg_color = Color(0.4, 0.3, 0.95, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 2.0
+content_margin_top = 1.0
+content_margin_right = 2.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="sb_song_bg"]
+bg_color = Color(0.05, 0.05, 0.12, 0.7)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="sb_song_fill"]
+bg_color = Color(1, 0.85, 0.2, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="sb_panel_bg"]
+bg_color = Color(0.02, 0.02, 0.06, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.3, 0.2)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="TopLeft" type="PanelContainer" parent="."]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 420.0
+offset_bottom = 180.0
+theme_override_styles/panel = SubResource("sb_panel_bg")
+
+[node name="VBox" type="VBoxContainer" parent="TopLeft"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HealthRow" type="HBoxContainer" parent="TopLeft/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeartIcon" type="Label" parent="TopLeft/VBox/HealthRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9, 0.15, 0.2, 1)
+text = "♥"
+
+[node name="HealthBar" type="ProgressBar" parent="TopLeft/VBox/HealthRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 28)
+theme_override_styles/background = SubResource("sb_hp_bg")
+theme_override_styles/fill = SubResource("sb_hp_fill")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="TopLeft/VBox/HealthRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.7, 0.7, 1)
+text = "100"
+horizontal_alignment = 2
+
+[node name="XPRow" type="HBoxContainer" parent="TopLeft/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LevelBadge" type="Label" parent="TopLeft/VBox/XPRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.7, 0.6, 1, 1)
+text = "Lv.1"
+
+[node name="XPBar" type="ProgressBar" parent="TopLeft/VBox/XPRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 20)
+theme_override_styles/background = SubResource("sb_xp_bg")
+theme_override_styles/fill = SubResource("sb_xp_fill")
+max_value = 10.0
+value = 0.0
+show_percentage = false
+
+[node name="ScoreRow" type="HBoxContainer" parent="TopLeft/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NoteIcon" type="Label" parent="TopLeft/VBox/ScoreRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+text = "♪"
+
+[node name="ScoreLabel" type="Label" parent="TopLeft/VBox/ScoreRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+text = "0"
+
+[node name="TopCenter" type="VBoxContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 18.0
+offset_right = 180.0
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_constants/separation = 2
+
+[node name="SongTitle" type="Label" parent="TopCenter"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 0.9)
+text = ""
+horizontal_alignment = 1
+
+[node name="SongProgress" type="ProgressBar" parent="TopCenter"]
+layout_mode = 2
+custom_minimum_size = Vector2(340, 8)
+theme_override_styles/background = SubResource("sb_song_bg")
+theme_override_styles/fill = SubResource("sb_song_fill")
+max_value = 1.0
+value = 0.0
+show_percentage = false

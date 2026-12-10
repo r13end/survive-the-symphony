@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://cfy8eorlcglm6"]
+
+[ext_resource type="Script" uid="uid://besajcy4008i4" path="res://abilities/data/ability_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://csooo3qalkgal" path="res://weapons/attacks/strategies/boomerang_strategy.tres" id="2_strategy"]
+[ext_resource type="PackedScene" uid="uid://bprojectile01" path="res://weapons/projectile.tscn" id="3_scene"]
+[ext_resource type="Texture2D" uid="uid://dmtgacvl3y1do" path="res://art/weapon/Frisbee.webp" id="4_icon"]
+
+[resource]
+script = ExtResource("1")
+ability_name = "Frisbee"
+description = "Fires at the nearest enemy, then boomerangs back across the screen."
+icon = ExtResource("4_icon")
+attack_strategy = ExtResource("2_strategy")
+projectile_scene = ExtResource("3_scene")
+damage = 1200.0
+cooldown = 1.5
+spread_angle = 0.0
+projectile_speed = 640.0
+detection_radius = 560.0
+damage_per_level = 3.0
+cooldown_reduction_per_level = 0.1

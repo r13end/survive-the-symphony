@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BeatMapData" format=3 uid="uid://b10qlr6w6j1kq"]
+
+[ext_resource type="Script" uid="uid://t7sxbsgdspl6" path="res://music/note_event.gd" id="1_2qv0n"]
+[ext_resource type="AudioStream" uid="uid://cgbtvuttbr1vj" path="res://music/songs/bişeyler anlatıyor ki 1.mp3" id="1_v5v5i"]
+[ext_resource type="Script" uid="uid://lsq2sjtqwf2j" path="res://music/beat_map_data.gd" id="2_v5v5i"]
+[ext_resource type="Script" uid="uid://dheprwrdl33jo" path="res://music/song_buff_data.gd" id="3_h8i4c"]
+
+[resource]
+script = ExtResource("2_v5v5i")
+song_name = "a"
+audio_stream = ExtResource("1_v5v5i")
+genre = 3
+base_difficulty = 3.0
+metadata/_custom_type_script = "uid://lsq2sjtqwf2j"

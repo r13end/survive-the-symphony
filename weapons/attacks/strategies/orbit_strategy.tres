@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="OrbitAttack" format=3 uid="uid://dy8mfbu7aav3r"]
+
+[ext_resource type="Script" uid="uid://dgk2yj1moc26e" path="res://weapons/attacks/orbit_attack.gd" id="1"]
+
+[resource]
+script = ExtResource("1")

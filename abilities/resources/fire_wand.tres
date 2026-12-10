@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://broui14fis1ly"]
+
+[ext_resource type="Script" uid="uid://besajcy4008i4" path="res://abilities/data/ability_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://cnriolhfpikmu" path="res://weapons/attacks/strategies/projectile_strategy.tres" id="2_strategy"]
+[ext_resource type="PackedScene" uid="uid://bprojectile01" path="res://weapons/projectile.tscn" id="3_scene"]
+[ext_resource type="Texture2D" uid="uid://dnfj81xs7b4yy" path="res://art/weapon/firewand.webp" id="4_icon"]
+
+[resource]
+script = ExtResource("1")
+ability_name = "Fire Wand"
+description = "Launches high-damage fireballs at a random enemy."
+icon = ExtResource("4_icon")
+attack_strategy = ExtResource("2_strategy")
+projectile_scene = ExtResource("3_scene")
+damage = 2500.0
+cooldown = 1.8
+spread_angle = 0.0
+projectile_speed = 560.0
+target_mode = 1
+detection_radius = 640.0
+damage_per_level = 6.0
+cooldown_reduction_per_level = 0.1
+extra_projectile_every_n_levels = 4

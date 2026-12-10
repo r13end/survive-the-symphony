@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://biaig2j5lhsik"]
+
+[ext_resource type="Script" uid="uid://dikiuv2kdr6p3" path="res://enemies/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dqrrl6uwe43rv" path="res://art/enemies/TenorMono.webp" id="2_mono"]
+[ext_resource type="Texture2D" uid="uid://pj2yn0efxefb" path="res://art/enemies/TenorDuo.webp" id="3_duo"]
+[ext_resource type="Texture2D" uid="uid://6mbpguejfbcn" path="res://art/enemies/TenorTail.webp" id="4_tail"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Tenor"
+max_health = 55.0
+move_speed = 160.0
+acceleration = 1120.0
+contact_damage = 10.0
+color = Color(1, 0.4, 0.1, 1)
+sprite_scale = Vector2(0.5655, 0.5655)
+texture_mono = ExtResource("2_mono")
+texture_duo = ExtResource("3_duo")
+texture_tail = ExtResource("4_tail")

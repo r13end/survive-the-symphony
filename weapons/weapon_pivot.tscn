@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cakjfutyyulfc"]
+
+[ext_resource type="Script" uid="uid://dh0vor71476ge" path="res://weapons/weapon_pivot.gd" id="1_wpivot"]
+[ext_resource type="PackedScene" uid="uid://bprojectile01" path="res://weapons/projectile.tscn" id="2_proj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+radius = 300.0
+
+[node name="WeaponPivot" type="Node2D" unique_id=630393332]
+script = ExtResource("1_wpivot")
+projectile_scene = ExtResource("2_proj")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1577345408]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="DetectionShape" type="CollisionShape2D" parent="DetectionArea" unique_id=374608689]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="FireTimer" type="Timer" parent="." unique_id=600479162]
+wait_time = 0.5
+autostart = true

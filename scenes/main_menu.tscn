@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://bmainmenu01"]
+
+[ext_resource type="Script" uid="uid://vtyr8wixdej7" path="res://scenes/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://dyu14pouhf7aa" path="res://scenes/menu_staff_bg.gd" id="2_staffbg"]
+
+[sub_resource type="StyleBoxFlat" id="sb_btn"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.12, 0.1, 0.2, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.85, 0.3, 0.3)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_hover"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.18, 0.14, 0.3, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.3, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MainMenu" type="Control" unique_id=515205680]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1871272734]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.08, 1)
+
+[node name="StaffBG" type="Control" parent="." unique_id=1962805177]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_staffbg")
+note_count = 15
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1543656063]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=829550412]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="NoteIcon" type="Label" parent="CenterContainer/VBoxContainer" unique_id=331074721]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 0.8)
+theme_override_font_sizes/font_size = 56
+text = "♪ ♫ ♪"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2055776678]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+theme_override_font_sizes/font_size = 72
+text = "Music RPG-Surv"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1794200759]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 0.6)
+theme_override_font_sizes/font_size = 22
+text = "Survive the Symphony"
+horizontal_alignment = 1
+
+[node name="DensityLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=980001]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 0.7)
+theme_override_font_sizes/font_size = 18
+text = "Spawn density"
+horizontal_alignment = 1
+
+[node name="DensityRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=980002]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="EasyButton" type="Button" parent="CenterContainer/VBoxContainer/DensityRow" unique_id=980003]
+custom_minimum_size = Vector2(100, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+theme_override_colors/font_hover_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("sb_btn")
+theme_override_styles/hover = SubResource("sb_btn_hover")
+text = "Easy"
+
+[node name="ModerateButton" type="Button" parent="CenterContainer/VBoxContainer/DensityRow" unique_id=980004]
+custom_minimum_size = Vector2(100, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+theme_override_colors/font_hover_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("sb_btn")
+theme_override_styles/hover = SubResource("sb_btn_hover")
+text = "Moderate"
+
+[node name="VirtuosoButton" type="Button" parent="CenterContainer/VBoxContainer/DensityRow" unique_id=980005]
+custom_minimum_size = Vector2(100, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+theme_override_colors/font_hover_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("sb_btn")
+theme_override_styles/hover = SubResource("sb_btn_hover")
+text = "Virtuoso"
+
+[node name="Spacer" type="Control" parent="CenterContainer/VBoxContainer" unique_id=780967055]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1472600400]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+theme_override_colors/font_hover_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("sb_btn")
+theme_override_styles/hover = SubResource("sb_btn_hover")
+text = "Play"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1326878955]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+theme_override_colors/font_hover_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("sb_btn")
+theme_override_styles/hover = SubResource("sb_btn_hover")
+text = "Quit"
